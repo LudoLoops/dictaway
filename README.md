@@ -1,4 +1,4 @@
-# dictate
+# dicaway
 
 Voice dictation tool for Wayland. Toggle-based: press to start, press again to stop. Text is transcribed in real-time and typed directly into the focused application.
 
@@ -30,21 +30,21 @@ Captures audio via `ffmpeg`, transcribes with [whisper.cpp](https://github.com/g
 
 ```bash
 # Clone
-git clone <repo-url> && cd dictate
+git clone <repo-url> && cd dicaway
 
 # Build (with CUDA support)
 cargo build --release
 
 # Symlink
-ln -sf $(pwd)/target/release/dictate ~/.local/bin/dictate
+ln -sf $(pwd)/target/release/dicaway ~/.local/bin/dicaway
 ```
 
 ## Usage
 
 ```bash
-dictate                                        # toggle on/off (default model)
-dictate --model ~/path/to/ggml-medium.bin      # use a specific model
-dictate --stop                                 # force stop
+dicaway                                        # toggle on/off (default model)
+dicaway --model ~/path/to/ggml-medium.bin      # use a specific model
+dicaway --stop                                 # force stop
 ```
 
 - **First call**: starts listening, pauses media, transcribes and types text in 3-second blocks
@@ -55,7 +55,7 @@ dictate --stop                                 # force stop
 Example for [MangoWM](https://mangowm.github.io/):
 
 ```
-bind=SUPER,d,spawn,dictate
+bind=SUPER,d,spawn,dicaway
 ```
 
 ## Model

@@ -14,13 +14,13 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
 
-const PID_FILE: &str = "/tmp/dictate.pid";
-const STOP_FILE: &str = "/tmp/dictate-stop";
+const PID_FILE: &str = "/tmp/dicaway.pid";
+const STOP_FILE: &str = "/tmp/dicaway-stop";
 const BLOCK_SECS: usize = 3;
 const TARGET_RATE: usize = 16000;
 
 #[derive(Parser)]
-#[command(name = "dictate", about = "Voice dictation for Wayland")]
+#[command(name = "dicaway", about = "Voice dictation for Wayland")]
 struct Cli {
     /// Force stop
     #[arg(long)]
@@ -123,7 +123,7 @@ fn run(model_override: Option<String>, device: &str, lang_override: Option<Strin
     });
 
     media::pause_all();
-    println!("🎤 Listening... (run 'dictate' again to stop)");
+    println!("🎤 Listening... (run 'dicaway' again to stop)");
 
     // Handle Ctrl+C
     let stop_flag = Arc::new(AtomicBool::new(false));

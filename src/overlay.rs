@@ -40,7 +40,7 @@ impl Overlay {
         let stop_flag = stop.clone();
 
         let app = Application::builder()
-            .application_id("com.dictate.overlay")
+            .application_id("com.dicaway.overlay")
             .build();
 
         app.connect_activate(move |app| {
@@ -51,7 +51,7 @@ impl Overlay {
                 .decorated(false)
                 .build();
 
-            window.add_css_class("dictate-overlay");
+            window.add_css_class("dicaway-overlay");
 
             window.init_layer_shell();
             window.set_layer(gtk4_layer_shell::Layer::Overlay);
